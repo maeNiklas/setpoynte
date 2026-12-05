@@ -28,7 +28,7 @@
   </symbol>
 </svg>
 
-<header class="nav">
+<header class="nav is-dark" id="nav">
   <div class="wrap nav-inner">
     <a href="#" class="lockup" aria-label="Setpoynte – till toppen">
       <svg class="mark" width="28" height="28" style="--mw:2"><use href="#mark"/></svg>
@@ -47,7 +47,7 @@
 <main>
 
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" id="hero">
     <div class="wrap hero-grid">
       <div>
         <p class="label">GTM Engineering · Konsulter på deltid</p>
@@ -352,6 +352,15 @@
   </div>
 </footer>
 
-<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  // Dark first screen: the nav stays dark while the hero is in view, then turns light.
+  const nav = document.getElementById('nav');
+  const hero = document.getElementById('hero');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => nav.classList.toggle('is-dark', e.isIntersecting),
+      { rootMargin: '-68px 0px 0px 0px' }).observe(hero);
+  }
+</script>
 </body>
 </html>

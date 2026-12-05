@@ -97,14 +97,33 @@ strong { font-weight: 500; color: var(--ink); }
   background: rgba(247, 244, 236, .92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
+  transition: background .3s ease, border-color .3s ease;
 }
+.nav .wordmark, .nav .mark, .nav-links a, .nav .btn { transition: color .3s ease, background .3s ease, border-color .3s ease; }
+
+/* Dark first screen – swaps the design tokens to the dark theme */
+.hero, .nav.is-dark {
+  --surface: var(--d-surface);
+  --surface-raised: var(--d-surface-raised);
+  --ink: var(--d-ink);
+  --ink-mute: var(--d-ink-mute);
+  --border: var(--d-border);
+  --signal: var(--d-signal);
+}
+.nav.is-dark { background: var(--d-surface); backdrop-filter: none; }
+.nav.is-dark .btn:hover, .hero .btn:hover { background: #fff; border-color: #fff; }
+.hero .btn-ghost:hover { background: var(--d-surface-raised); border-color: var(--d-ink); }
+.hero { background: var(--surface); color: var(--ink); }
+.hero p, .hero .lead { color: #c9c6b8; }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
 .nav-links { display: flex; align-items: center; gap: 28px; }
 .nav-links a:not(.btn) { font-family: var(--mono); font-size: 12px; letter-spacing: .02em; text-decoration: none; color: var(--ink-mute); }
 .nav-links a:not(.btn):hover { color: var(--ink); }
 
 /* Hero */
-.hero { padding: 96px 0 0; }
+.hero { padding: 0; min-height: calc(100vh - 68px); min-height: calc(100svh - 68px); display: flex; flex-direction: column; justify-content: center; }
+.hero > .wrap { width: 100%; }
+.hero-grid { padding-top: 72px; }
 .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; }
 
@@ -128,7 +147,7 @@ strong { font-weight: 500; color: var(--ink); }
 
 .facts {
   display: grid; grid-template-columns: repeat(4, 1fr);
-  margin: 88px 0 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  margin: 72px 0 0; border-top: 1px solid var(--border); border-bottom: 0;
 }
 .facts div { padding: 24px 0 24px 24px; border-left: 1px solid var(--border); }
 .facts div:first-child { border-left: 0; padding-left: 0; }
