@@ -8,26 +8,38 @@
   <meta property="og:title" content="Setpoynte – GTM Engineers för team som bygger själva">
   <meta property="og:description" content="Bygg ert GTM-arbete själva, utan att de som driver affärer också måste bygga systemen.">
   <meta property="og:type" content="website">
+  <meta name="theme-color" content="#F7F4EC">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 52 52">
+    <line x1="26" y1="4" x2="26" y2="18" stroke="currentColor"/>
+    <line x1="26" y1="34" x2="26" y2="48" stroke="currentColor"/>
+    <line x1="4" y1="26" x2="18" y2="26" stroke="currentColor"/>
+    <line x1="34" y1="26" x2="48" y2="26" stroke="currentColor"/>
+    <circle cx="26" cy="26" r="7" fill="none" stroke="currentColor"/>
+    <circle cx="26" cy="26" r="2.8" class="mark-dot"/>
+  </symbol>
+</svg>
+
 <header class="nav">
   <div class="wrap nav-inner">
-    <a href="#" class="logo" aria-label="Setpoynte">
-      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="4" fill="var(--accent)"/><path d="M2 16h6M24 16h6" stroke="currentColor" stroke-width="2"/></svg>
-      <span>Setpoynte</span>
+    <a href="#" class="lockup" aria-label="Setpoynte – till toppen">
+      <svg class="mark" width="28" height="28" style="--mw:2"><use href="#mark"/></svg>
+      <span class="wordmark">setpoynte</span>
     </a>
     <nav class="nav-links">
       <a href="#sa-funkar-det">Så funkar det</a>
       <a href="#floden">Flöden</a>
       <a href="#pris">Pris</a>
       <a href="#namnet">Namnet</a>
-      <a href="#kontakt" class="btn btn-small">Boka workshop</a>
+      <a href="#kontakt" class="btn btn-small"><i class="dot"></i>Boka workshop</a>
     </nav>
   </div>
 </header>
@@ -38,58 +50,64 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">GTM Engineering · Konsulter på deltid</p>
+        <p class="label">GTM Engineering · Konsulter på deltid</p>
         <h1>Bygg ert GTM-arbete själva – utan att de som driver affärer också måste bygga systemen.</h1>
         <p class="lead">Setpoynte hyr ut erfarna GTM Engineers på deltid. Konsulten går in i ert team och bygger i era verktyg. Ni väljer vad som är viktigast. Konsulten gör byggjobbet.</p>
         <div class="hero-cta">
-          <a href="#kontakt" class="btn">Boka en kostnadsfri workshop</a>
-          <a href="#sa-funkar-det" class="btn btn-ghost">Se hur det fungerar</a>
+          <a href="#kontakt" class="btn"><i class="dot"></i>Boka en kostnadsfri workshop</a>
+          <a href="#sa-funkar-det" class="btn btn-ghost">Se hur det fungerar →</a>
         </div>
-        <ul class="hero-facts">
-          <li><strong>90 min</strong><span>kostnadsfri workshop</span></li>
-          <li><strong>48 h</strong><span>till första nya flödet</span></li>
-          <li><strong>5 dagar</strong><span>tre flöden överlämnade</span></li>
-        </ul>
       </div>
-      <div class="hero-visual" aria-hidden="true">
-        <svg viewBox="0 0 420 300" class="chart">
-          <defs>
-            <linearGradient id="g" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stop-color="var(--accent)" stop-opacity=".25"/>
-              <stop offset="1" stop-color="var(--accent)" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
+
+      <div class="scope" aria-hidden="true">
+        <div class="scope-head"><span>set point</span><span>N59.33 · E18.07</span></div>
+        <svg viewBox="0 0 400 300" class="chart">
           <g class="grid">
-            <line x1="20" y1="60" x2="400" y2="60"/><line x1="20" y1="120" x2="400" y2="120"/>
-            <line x1="20" y1="180" x2="400" y2="180"/><line x1="20" y1="240" x2="400" y2="240"/>
+            <line x1="0" y1="75" x2="400" y2="75"/><line x1="0" y1="150" x2="400" y2="150"/><line x1="0" y1="225" x2="400" y2="225"/>
+            <line x1="100" y1="0" x2="100" y2="300"/><line x1="200" y1="0" x2="200" y2="300"/><line x1="300" y1="0" x2="300" y2="300"/>
           </g>
-          <line x1="20" y1="90" x2="400" y2="90" class="setline"/>
-          <text x="400" y="80" text-anchor="end" class="label">börvärde</text>
-          <path class="area" d="M20 250 C 70 250, 90 40, 140 60 S 200 120, 240 98 S 300 82, 330 91 S 380 90, 400 90 L400 280 L20 280 Z" fill="url(#g)"/>
-          <path class="curve" d="M20 250 C 70 250, 90 40, 140 60 S 200 120, 240 98 S 300 82, 330 91 S 380 90, 400 90"/>
-          <circle cx="400" cy="90" r="6" class="dot"/>
-          <text x="20" y="275" class="label">ärvärde idag</text>
+          <line x1="0" y1="90" x2="400" y2="90" class="setline"/>
+          <path class="curve" d="M0 260 C 50 260, 70 40, 120 58 S 180 118, 220 98 S 290 84, 320 91 S 360 90, 360 90"/>
+          <g class="target" transform="translate(360 90)">
+            <line x1="0" y1="-26" x2="0" y2="-12"/><line x1="0" y1="12" x2="0" y2="26"/>
+            <line x1="-26" y1="0" x2="-12" y2="0"/><line x1="12" y1="0" x2="26" y2="0"/>
+            <circle r="7" fill="none"/>
+            <circle r="3" class="t-dot"/>
+          </g>
         </svg>
+        <div class="scope-foot"><span>ärvärde → börvärde</span><span>t = 5 dagar</span></div>
       </div>
+    </div>
+
+    <div class="wrap">
+      <dl class="facts">
+        <div><dt>90 min</dt><dd>kostnadsfri workshop</dd></div>
+        <div><dt>48 h</dt><dd>till första nya flödet</dd></div>
+        <div><dt>5 dagar</dt><dd>tre flöden överlämnade</dd></div>
+        <div><dt>0 kr</dt><dd>om leveransen inte fungerar</dd></div>
+      </dl>
     </div>
   </section>
 
   <!-- PROBLEM -->
   <section class="section">
     <div class="wrap">
-      <p class="eyebrow">Det som faktiskt gör ont</p>
+      <p class="label"><span class="idx">01</span> Det som faktiskt gör ont</p>
       <h2>”Jag ska driva affärer, men plötsligt ska jag också bygga systemen.”</h2>
       <p class="section-lead">Ni har redan CRM, verktyg och idéer. Kanske har ni byggt några flöden själva. Men delarna hänger inte ihop, eller så har den som bygger internt mer på sitt bord än vad som hinns med. Då går tid från kundsamtal, ledning och leverans till att skriva promptar, koppla ihop verktyg och felsöka.</p>
-      <div class="cards three">
-        <article class="card">
+      <div class="grid3">
+        <article class="cell">
+          <p class="code">— a</p>
           <h3>”Den funkar när jag visar den”</h3>
           <p>…men inte när teamet använder den. Signaler missas, blir fel eller dyker upp flera gånger. Förtroendet tappas och alla går tillbaka till manuell research.</p>
         </article>
-        <article class="card">
+        <article class="cell">
+          <p class="code">— b</p>
           <h3>”Om den personen är borta stannar det”</h3>
           <p>Ingen annan kan ändra eller felsöka utan att börja om från början.</p>
         </article>
-        <article class="card">
+        <article class="cell">
+          <p class="code">— c</p>
           <h3>”Vi vill inte anställa heltid för att testa”</h3>
           <p>Ni behöver fart och erfarenhet, men vill styra arbetet själva och slippa lång bindning.</p>
         </article>
@@ -98,18 +116,18 @@
   </section>
 
   <!-- FOR WHOM -->
-  <section class="section alt">
+  <section class="section raised">
     <div class="wrap split">
       <div>
-        <p class="eyebrow">För vem</p>
+        <p class="label"><span class="idx">02</span> För vem</p>
         <h2>För team som vill äga bygget själva</h2>
         <p>Setpoynte är för svenska B2B-bolag med cirka 20–200 anställda som vill bygga sitt GTM-arbete internt. Inte bara för säljare – även för vd:ar, konsultchefer, konsulter och Customer Success som ska skapa affärer samtidigt som de leder, levererar eller tar hand om kunder.</p>
         <p>Kunden styr prioriteringarna och behåller data, system och arbetssätt. Konsulten gör byggjobbet.</p>
       </div>
-      <ul class="checklist">
-        <li><strong>Kompetens.</strong> Ni vet vad ni vill åstadkomma men saknar någon som kan koppla ihop datakällor, AI och CRM.</li>
-        <li><strong>Kapacitet.</strong> Kompetensen finns, men ingen har tillräckligt med tid avsatt för att få bygget klart.</li>
-        <li><strong>Erfarenhet.</strong> Ni vill ha någon som har byggt liknande flöden förut, undviker vanliga misstag och dokumenterar så att teamet kan ta vid.</li>
+      <ul class="rows">
+        <li><span class="code">kompetens</span><p>Ni vet vad ni vill åstadkomma men saknar någon som kan koppla ihop datakällor, AI och CRM.</p></li>
+        <li><span class="code">kapacitet</span><p>Kompetensen finns, men ingen har tillräckligt med tid avsatt för att få bygget klart.</p></li>
+        <li><span class="code">erfarenhet</span><p>Ni vill ha någon som har byggt liknande flöden förut, undviker vanliga misstag och dokumenterar så att teamet kan ta vid.</p></li>
       </ul>
     </div>
   </section>
@@ -117,26 +135,26 @@
   <!-- HOW -->
   <section class="section" id="sa-funkar-det">
     <div class="wrap">
-      <p class="eyebrow">Så funkar det</p>
+      <p class="label"><span class="idx">03</span> Så funkar det</p>
       <h2>Från workshop till fungerande flöden på en vecka</h2>
       <ol class="steps">
-        <li class="step">
-          <span class="step-num">1</span>
+        <li>
+          <div class="step-meta"><span class="code">steg 1</span><span class="code mute">90 min · 0 kr</span></div>
           <div>
-            <h3>Kostnadsfri workshop, 90 minuter</h3>
+            <h3>Kostnadsfri workshop</h3>
             <p>Vi går igenom hur ni jobbar idag, hur ni vill jobba, vilka verktyg ni har och vad ni redan har byggt. Vi följer ett verkligt arbetsfall från början till slut.</p>
             <p>Ni får en <strong>skriftlig startplan</strong> med tre prioriterade flöden och ett tydligt teknikval: det här ska ni köra, det här är varför och det här behöver ni inte köpa. Planen är er – även om ni väljer att göra jobbet själva.</p>
           </div>
         </li>
-        <li class="step">
-          <span class="step-num">2</span>
+        <li>
+          <div class="step-meta"><span class="code">steg 2</span><span class="code mute">5 arbetsdagar</span></div>
           <div>
             <h3>Startveckan</h3>
             <p>När vi är överens om flödena, hur de ska testas och har rätt åtkomster på plats börjar vi bygga. <strong>Inom 48 timmar</strong> fungerar det första nya flödet. <strong>Inom fem arbetsdagar</strong> är alla tre installerade, testade på riktiga arbetsfall och överlämnade i er egen miljö.</p>
           </div>
         </li>
-        <li class="step">
-          <span class="step-num">3</span>
+        <li>
+          <div class="step-meta"><span class="code">steg 3</span><span class="code mute">valfritt</span></div>
           <div>
             <h3>Fortsätt – om ni vill</h3>
             <p>Ni äger det vi bygger och kan driva och bygga vidare själva. Vill ni fortsätta med samma konsult bokar ni en eller två dagar i veckan. Det finns inget krav på fortsättning.</p>
@@ -147,16 +165,17 @@
   </section>
 
   <!-- GUARANTEE -->
-  <section class="guarantee">
-    <div class="wrap guarantee-inner">
-      <div class="seal" aria-hidden="true">
-        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 6"/><text x="60" y="56" text-anchor="middle" class="seal-big">5</text><text x="60" y="80" text-anchor="middle" class="seal-small">ARBETSDAGAR</text></svg>
+  <section class="dark">
+    <div class="wrap guarantee">
+      <div class="g-mark" aria-hidden="true">
+        <svg class="mark" width="120" height="120"><use href="#mark"/></svg>
+        <span class="code">5 arbetsdagar</span>
       </div>
       <div>
-        <p class="eyebrow light">Femdagsgarantin</p>
+        <p class="label"><span class="idx">04</span> Femdagsgarantin</p>
         <h2>Fungerar det inte, betalar ni ingenting.</h2>
         <p>Efter fem arbetsdagar ska ni ha tre fungerande GTM-flöden – installerade, testade och överlämnade i er egen miljö. Fungerar inte leveransen som vi kommit överens om, betalar ni ingenting för startveckan.</p>
-        <p class="small">Före byggstart kommer vi överens om vilka tre flöden som byggs, hur de ska fungera på ett riktigt arbetsfall, vem som testar och att åtkomster och testdata finns. Fem arbetsdagar räknas från avtalad byggstart. Garantin gäller det överenskomna arbetssättet och flödena, inte ett visst antal affärer.</p>
+        <p class="small mute">Före byggstart kommer vi överens om vilka tre flöden som byggs, hur de ska fungera på ett riktigt arbetsfall, vem som testar och att åtkomster och testdata finns. Fem arbetsdagar räknas från avtalad byggstart. Garantin gäller det överenskomna arbetssättet och flödena, inte ett visst antal affärer.</p>
       </div>
     </div>
   </section>
@@ -164,24 +183,24 @@
   <!-- FLOWS -->
   <section class="section" id="floden">
     <div class="wrap">
-      <p class="eyebrow">Exempel på flöden</p>
+      <p class="label"><span class="idx">05</span> Exempel på flöden</p>
       <h2>Tre flöden ni kan ha igång efter första veckan</h2>
       <p class="section-lead">Exempel för att visa arbetssättet – inte standardprodukter. Ni prioriterar vad som går först, och vi anpassar efter er roll och era data.</p>
-      <div class="cards three">
-        <article class="card flow">
-          <span class="tag">Nya kunder</span>
+      <div class="grid3">
+        <article class="cell">
+          <span class="chip">nya kunder</span>
           <h3>Starta nya kunddialoger</h3>
           <p>Några relevanta nya konton, ett belagt skäl att kontakta varje konto just nu och ett föreslaget första steg – direkt i er vanliga CRM-vy.</p>
           <p class="example">Säljaren slipper börja med en tom lista och köra samma researchprompt bolag för bolag.</p>
         </article>
-        <article class="card flow">
-          <span class="tag">Befintliga kunder</span>
+        <article class="cell">
+          <span class="chip">befintliga kunder</span>
           <h3>Utveckla befintliga kunder</h3>
           <p>En verifierad händelse hamnar på rätt kundkort, hos rätt ägare, med källa – och utan dubblett.</p>
           <p class="example">Kundansvarig går in i nästa möte med bättre underlag, utan att leta i flera verktyg.</p>
         </article>
-        <article class="card flow">
-          <span class="tag">Konsultbolag</span>
+        <article class="cell">
+          <span class="chip">konsultbolag</span>
           <h3>Hitta nästa konsultuppdrag</h3>
           <p>Matcha kompetensprofil och tillgänglighetsdatum mot konkreta uppdrag eller tidigare kunder och relationer. Se varför möjligheten passar och vem som tar nästa steg.</p>
           <p class="example">Konsulten förbereder nästa uppdrag utan att störa det pågående.</p>
@@ -192,19 +211,24 @@
   </section>
 
   <!-- SCENE -->
-  <section class="section alt">
+  <section class="section raised">
     <div class="wrap split">
       <div>
-        <p class="eyebrow">Så kan vardagen se ut</p>
+        <p class="label"><span class="idx">06</span> Så kan vardagen se ut</p>
         <h2>”Vilka signaler borde jag bearbeta inför nästa vecka?”</h2>
         <p>Vd:n går från att själv leta, kontrollera och skriva till att prioritera ett litet antal källbelagda signaler och välja vad som ska hända härnäst.</p>
-        <p class="small muted">Illustrativt exempel med fiktiva bolag och personer.</p>
+        <p class="small mute">Illustrativt exempel med fiktiva bolag och personer.</p>
       </div>
-      <div class="chat">
-        <div class="bubble me">Vilka signaler borde jag bearbeta inför nästa vecka?</div>
-        <div class="bubble ai">Jag ser tre saker bland befintliga kunder. Bergdala Teknik har offentliggjort en etablering i Norge, och Kustvik Systems har fått en ny ekonomichef. På Alviken Digital har kontakten som tog emot er offert slutat – jag skulle identifiera vem som tagit över först.</div>
-        <div class="bubble ai">För nya affärer skulle jag börja med Lärkhamn Software: de har tillsatt sin första försäljningschef med uppdrag att bygga nykundsarbetet. Vill du granska ett utkast till kontaktförfrågan?</div>
-        <div class="chat-meta">Varje signal har datum, källa och kontrollerad CRM-status. Inget skickas automatiskt.</div>
+      <div class="term">
+        <div class="term-head"><span><i class="dot"></i>signaler · vecka 50</span><span>3 + 1</span></div>
+        <p class="q">&gt; vilka signaler borde jag bearbeta inför nästa vecka?</p>
+        <ul class="sig">
+          <li><span class="k">kund</span>Bergdala Teknik har offentliggjort en etablering i Norge.</li>
+          <li><span class="k">kund</span>Kustvik Systems har fått en ny ekonomichef.</li>
+          <li><span class="k">offert</span>Kontakten på Alviken Digital har slutat – identifiera vem som tagit över först.</li>
+          <li class="on"><span class="k">ny</span>Lärkhamn Software har tillsatt sin första försäljningschef med uppdrag att bygga nykundsarbetet. <em>Förslag: börja här.</em></li>
+        </ul>
+        <div class="term-foot">källa + datum på varje rad · inget skickas automatiskt</div>
       </div>
     </div>
   </section>
@@ -212,43 +236,42 @@
   <!-- TECH -->
   <section class="section">
     <div class="wrap">
-      <p class="eyebrow">Teknikprincip</p>
+      <p class="label"><span class="idx">07</span> Teknikprincip</p>
       <h2>Den enklaste setupen som klarar jobbet</h2>
       <p class="section-lead">Vi börjar med ert CRM, en pålitlig källa för varje signal och en lösning som kör flödet i er egen miljö. Vi lägger bara till AI, en ny app eller en integration om den löser något era befintliga verktyg inte klarar.</p>
       <div class="tech">
-        <div class="tech-item"><span>01</span><h3>CRM som nav</h3><p>Konton, kontakter, affärer, ansvar och nästa steg. Normalt det CRM ni redan har.</p></div>
-        <div class="tech-item"><span>02</span><h3>En källa per signal</h3><p>Pålitlig källa för varje signaltyp – alltid med källa och datum sparat.</p></div>
-        <div class="tech-item"><span>03</span><h3>Ett ställe som kör flödet</h3><p>Matchar rätt konto, stoppar dubbletter och lägger uppgiften hos rätt ägare.</p></div>
-        <div class="tech-item"><span>04</span><h3>En plats att agera</h3><p>Oftast en uppgift eller vy i CRM, där en människa granskar och beslutar.</p></div>
-        <div class="tech-item"><span>05</span><h3>Ni äger driften</h3><p>Allt körs i ert konto. Ni kan stänga av, ändra och bygga vidare själva.</p></div>
+        <div><span class="code">01</span><h3>CRM som nav</h3><p>Konton, kontakter, affärer, ansvar och nästa steg. Normalt det CRM ni redan har.</p></div>
+        <div><span class="code">02</span><h3>En källa per signal</h3><p>Pålitlig källa för varje signaltyp – alltid med källa och datum sparat.</p></div>
+        <div><span class="code">03</span><h3>Ett ställe som kör flödet</h3><p>Matchar rätt konto, stoppar dubbletter och lägger uppgiften hos rätt ägare.</p></div>
+        <div><span class="code">04</span><h3>En plats att agera</h3><p>Oftast en uppgift eller vy i CRM, där en människa granskar och beslutar.</p></div>
+        <div><span class="code">05</span><h3>Ni äger driften</h3><p>Allt körs i ert konto. Ni kan stänga av, ändra och bygga vidare själva.</p></div>
       </div>
     </div>
   </section>
 
   <!-- PRICING -->
-  <section class="section alt" id="pris">
+  <section class="section raised" id="pris">
     <div class="wrap">
-      <p class="eyebrow">Pris</p>
+      <p class="label"><span class="idx">08</span> Pris</p>
       <h2>Fast startpris. Inga krav på fortsättning.</h2>
       <div class="pricing">
         <article class="price">
-          <h3>Workshop</h3>
+          <p class="code">workshop</p>
           <p class="amount">0 kr</p>
           <p>90 minuter och en kort skriftlig startplan. Utan bindning, och inga ändringar i er miljö.</p>
         </article>
         <article class="price featured">
-          <span class="badge">Startveckan</span>
-          <h3>Tre flöden på fem dagar</h3>
+          <p class="code"><i class="dot"></i>startveckan</p>
           <p class="amount">49 000 kr <small>fast pris</small></p>
           <p>En namngiven GTM Engineer. Första flödet inom 48 timmar, tre testade flöden överlämnade inom fem arbetsdagar. Omfattas av femdagsgarantin.</p>
         </article>
         <article class="price">
-          <h3>Fractional GTM Engineer</h3>
+          <p class="code">fractional gtm engineer</p>
           <p class="amount">12 800 kr <small>per dag</small></p>
           <p>En eller två dagar i veckan, normalt med samma konsult. Åttatimmarsdag (1 600 kr/timme), fakturerat månadsvis.</p>
         </article>
       </div>
-      <p class="note center">Alla priser exklusive moms. Era befintliga verktygslicenser betalas av er; nya licenser föreslås bara vid tydligt behov och med ert godkännande.</p>
+      <p class="note">Alla priser exklusive moms. Era befintliga verktygslicenser betalas av er; nya licenser föreslås bara vid tydligt behov och med ert godkännande.</p>
     </div>
   </section>
 
@@ -256,13 +279,13 @@
   <section class="section" id="namnet">
     <div class="wrap split">
       <div>
-        <p class="eyebrow">Varför Setpoynte?</p>
+        <p class="label"><span class="idx">09</span> Varför Setpoynte?</p>
         <h2>Setpoint – börvärdet ett system styr mot</h2>
         <p>Setpoynte kommer från det engelska ordet <em>setpoint</em>. Inom reglerteknik är det ett <strong>börvärde</strong>, alltså det målvärde som ett system styr mot. Namnet leker också med <strong>börsvärde</strong> – den långsiktiga ambitionen.</p>
         <p>Vi bygger system som gör nykundsarbetet mer förutsägbart och hjälper bolag att växa med större kontroll. Bolaget kan påverka sin tillväxt och lönsamhet. Marknaden sätter värderingen.</p>
       </div>
       <div class="loop">
-        <h3>Återkopplingen i ett GTM-system</h3>
+        <p class="code">återkoppling i ett gtm-system</p>
         <ol>
           <li><strong>Sätt ett målvärde</strong> – pipeline-täckning, konvertering, CAC.</li>
           <li><strong>Mät utfallet</strong> – CRM och rapporter visar ärvärdet.</li>
@@ -275,9 +298,9 @@
   </section>
 
   <!-- FAQ -->
-  <section class="section alt">
+  <section class="section raised">
     <div class="wrap narrow">
-      <p class="eyebrow">Vanliga frågor</p>
+      <p class="label"><span class="idx">10</span> Vanliga frågor</p>
       <h2>Frågor och svar</h2>
       <details>
         <summary>Vi bygger själva. Varför behöver vi er?</summary>
@@ -307,11 +330,12 @@
   </section>
 
   <!-- CTA -->
-  <section class="cta" id="kontakt">
+  <section class="dark cta" id="kontakt">
     <div class="wrap narrow center">
+      <svg class="mark" width="56" height="56"><use href="#mark"/></svg>
       <h2>Börja med 90 minuter.</h2>
       <p>En kostnadsfri workshop där vi går igenom hur ni jobbar idag och hur ni vill jobba. Ni får en skriftlig startplan – oavsett om ni väljer att bygga med oss eller själva.</p>
-      <a href="mailto:KONTAKT@EXEMPEL.SE?subject=Workshop%20med%20Setpoynte" class="btn btn-light">Boka en kostnadsfri workshop</a>
+      <a href="mailto:KONTAKT@EXEMPEL.SE?subject=Workshop%20med%20Setpoynte" class="btn btn-signal">Boka en kostnadsfri workshop →</a>
     </div>
   </section>
 
@@ -319,12 +343,12 @@
 
 <footer class="footer">
   <div class="wrap footer-inner">
-    <span class="logo small">
-      <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="4" fill="var(--accent)"/></svg>
-      Setpoynte
+    <span class="lockup small">
+      <svg class="mark" width="20" height="20" style="--mw:2"><use href="#mark"/></svg>
+      <span class="wordmark">setpoynte</span>
     </span>
-    <span class="muted">GTM Engineering-konsulter för svenska B2B-bolag.</span>
-    <span class="muted">© <span id="y">2026</span> Setpoynte</span>
+    <span class="code mute">[ signal → set point ]</span>
+    <span class="code mute">N59.33 · E18.07 · © <span id="y">2026</span></span>
   </div>
 </footer>
 
