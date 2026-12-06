@@ -407,3 +407,19 @@ button.btn:disabled { opacity: .6; cursor: wait; }
 .apply-done .mark { margin: 0 auto 24px; }
 .apply-done h2 { margin-left: auto; margin-right: auto; }
 .apply-done p { max-width: 52ch; margin: 0 auto 28px; }
+
+/* Light hero (consultant page) – restores the light tokens inside .hero */
+.hero.hero-light {
+  --surface: #F7F4EC;
+  --surface-raised: #FDFBF4;
+  --ink: #111111;
+  --ink-mute: #6B7563;
+  --border: #D8D2C2;
+  --signal: #6B8E3D;
+}
+.hero.hero-light p, .hero.hero-light .lead { color: #2b2f28; }
+.hero.hero-light .btn:hover { background: #2a2e26; border-color: #2a2e26; }
+.hero.hero-light .btn-ghost:hover { background: var(--surface-raised); border-color: var(--ink); }
+.hero.hero-light .term .sig li { color: #c9c6b8; }
+.hero.hero-light .term .sig li.on { color: var(--d-ink); }
+.hero.hero-light .term .q { color: var(--d-ink); }

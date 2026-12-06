@@ -8,7 +8,7 @@
   <meta property="og:title" content="Uppdrag för GTM Engineers och GTM-konsulter – Setpoynte">
   <meta property="og:description" content="Lediga uppdrag på hel- eller deltid. Skicka in din profil och ditt CV.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#0B0E0A">
+  <meta name="theme-color" content="#F7F4EC">
   <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
   <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
   <link rel="icon" href="/icons/favicon-32.png?v=2" type="image/png" sizes="32x32">
@@ -32,7 +32,7 @@
   </symbol>
 </svg>
 
-<header class="nav is-dark" id="nav">
+<header class="nav" id="nav">
   <div class="wrap nav-inner">
     <a href="/" class="lockup" aria-label="Setpoynte – till startsidan">
       <svg class="mark" width="28" height="28" style="--mw:2"><use href="#mark"/></svg>
@@ -50,7 +50,7 @@
 <main>
 
   <!-- HERO -->
-  <section class="hero" id="hero">
+  <section class="hero hero-light" id="hero">
     <div class="wrap hero-grid">
       <div>
         <p class="label">För GTM Engineers · GTM-konsulter</p>
@@ -320,12 +320,6 @@
 
 <script>
   document.getElementById('y').textContent = new Date().getFullYear();
-  const nav = document.getElementById('nav');
-  const hero = document.getElementById('hero');
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => nav.classList.toggle('is-dark', e.isIntersecting),
-      { rootMargin: '-68px 0px 0px 0px' }).observe(hero);
-  }
 
   // ----- Open assignments -----
   const jobsEl = document.getElementById('jobs');
