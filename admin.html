@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin – Setpoynte</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .admin { padding-top: 48px; padding-bottom: 96px; }
+    .admin-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+    .admin-head h1 { font-size: 2rem; margin: 0; }
+    .login { max-width: 380px; margin: 12vh auto 0; border: 1px solid var(--border); background: var(--surface-raised); padding: 28px; }
+    .login h1 { font-size: 1.5rem; }
+    .login .fields { grid-template-columns: 1fr; margin: 16px 0 20px; }
+    .stats { display: flex; gap: 32px; }
+    .stats div { font-family: var(--mono); }
+    .stats dt { font-size: 22px; font-weight: 500; }
+    .stats dd { margin: 0; font-size: 11px; color: var(--ink-mute); text-transform: uppercase; letter-spacing: .06em; }
+    table.subs { width: 100%; border-collapse: collapse; border-top: 1px solid var(--ink); font-size: 14px; }
+    .subs th { font-family: var(--mono); font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-mute); text-align: left; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    .subs td { padding: 14px 12px 14px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .subs td.when { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+    .subs td.msg { white-space: pre-wrap; max-width: 420px; color: #3d4238; }
+    .subs .mail { font-family: var(--mono); font-size: 11px; }
+    .subs .ok { color: var(--signal); }
+    .subs .no { color: var(--ink-mute); }
+    .empty { padding: 48px 0; color: var(--ink-mute); font-family: var(--mono); font-size: 13px; }
+    .err { color: #9b2c1f; font-family: var(--mono); font-size: 12px; min-height: 1.4em; }
+    .toolbar { display: flex; gap: 8px; }
+    @media (max-width: 860px) {
+      .subs thead { display: none; }
+      .subs tr { display: block; border-bottom: 1px solid var(--border); padding: 12px 0; }
+      .subs td { display: block; border: 0; padding: 3px 0; }
+    }
+  </style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 52 52">
+    <line x1="26" y1="4" x2="26" y2="18" stroke="currentColor"/>
+    <line x1="26" y1="34" x2="26" y2="48" stroke="currentColor"/>
+    <line x1="4" y1="26" x2="18" y2="26" stroke="currentColor"/>
+    <line x1="34" y1="26" x2="48" y2="26" stroke="currentColor"/>
+    <circle cx="26" cy="26" r="7" fill="none" stroke="currentColor"/>
+    <circle cx="26" cy="26" r="2.8" class="mark-dot"/>
+  </symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="/" class="lockup" aria-label="Till startsidan">
+      <svg class="mark" width="28" height="28" style="--mw:2"><use href="#mark"/></svg>
+      <span class="wordmark">setpoynte</span>
+    </a>
+    <span class="code mute">admin</span>
+  </div>
+</header>
+
+<main class="wrap admin">
+  <form class="login" id="login" hidden>
+    <p class="code mute">[ admin ]</p>
+    <h1>Logga in</h1>
+    <div class="fields">
+      <label><span class="code">lösenord</span><input type="password" name="pw" autocomplete="current-password" required></label>
+    </div>
+    <p class="err" id="login-err"></p>
+    <button class="btn" type="submit"><i class="dot"></i>Logga in</button>
+  </form>
+
+  <section id="list" hidden>
+    <div class="admin-head">
+      <div>
+        <p class="label">Kontaktformulär</p>
+        <h1>Inkomna förfrågningar</h1>
+      </div>
+      <dl class="stats">
+        <div><dt id="s-total">–</dt><dd>totalt</dd></div>
+        <div><dt id="s-week">–</dt><dd>senaste 7 dagarna</dd></div>
+      </dl>
+    </div>
+    <div class="toolbar" style="margin-bottom:20px">
+      <button class="btn btn-ghost btn-small" id="refresh" type="button">Uppdatera</button>
+      <button class="btn btn-ghost btn-small" id="csv" type="button">Exportera CSV</button>
+      <button class="btn btn-ghost btn-small" id="logout" type="button">Logga ut</button>
+    </div>
+    <p class="err" id="list-err"></p>
+    <table class="subs">
+      <thead><tr><th>Inskickat</th><th>Namn</th><th>Företag</th><th>E-post</th><th>Telefon</th><th>Meddelande</th><th>Mejl</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>Inga förfrågningar ännu.</p>
+  </section>
+</main>
+
+<script>
+  const KEY = 'setpoynte-admin';
+  const $ = (id) => document.getElementById(id);
+  let data = [];
+
+  const fmt = new Intl.DateTimeFormat('sv-SE', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Stockholm' });
+  const td = (text, cls) => { const el = document.createElement('td'); if (cls) el.className = cls; el.textContent = text ?? ''; return el; };
+
+  function render() {
+    const tbody = $('rows'); tbody.replaceChildren();
+    data.forEach((s) => {
+      const tr = document.createElement('tr');
+      tr.append(td(fmt.format(new Date(s.created_at)), 'when'), td(s.name), td(s.company));
+      const em = document.createElement('td'); const a = document.createElement('a');
+      a.href = 'mailto:' + s.email; a.textContent = s.email; em.append(a);
+      tr.append(em, td(s.phone), td(s.message, 'msg'));
+      const m = td(s.email_sent ? 'skickat' : 'ej skickat', 'mail ' + (s.email_sent ? 'ok' : 'no'));
+      tr.append(m); tbody.append(tr);
+    });
+    $('empty').hidden = data.length > 0;
+    $('s-total').textContent = data.length;
+    const week = Date.now() - 7 * 864e5;
+    $('s-week').textContent = data.filter((s) => new Date(s.created_at) > week).length;
+  }
+
+  async function load() {
+    const pw = sessionStorage.getItem(KEY);
+    if (!pw) return showLogin();
+    $('list-err').textContent = '';
+    const r = await fetch('/api/submissions', { headers: { Authorization: 'Bearer ' + pw } });
+    const j = await r.json().catch(() => ({}));
+    if (r.status === 401) { sessionStorage.removeItem(KEY); return showLogin('Fel lösenord.'); }
+    if (!r.ok) { showList(); $('list-err').textContent = j.error || 'Något gick fel.'; return; }
+    data = j.submissions || []; showList(); render();
+  }
+
+  function showLogin(err = '') { $('list').hidden = true; $('login').hidden = false; $('login-err').textContent = err; $('login').pw.focus(); }
+  function showList() { $('login').hidden = true; $('list').hidden = false; }
+
+  $('login').addEventListener('submit', (e) => {
+    e.preventDefault(); sessionStorage.setItem(KEY, e.target.pw.value); e.target.reset(); load();
+  });
+  $('refresh').addEventListener('click', load);
+  $('logout').addEventListener('click', () => { sessionStorage.removeItem(KEY); data = []; showLogin(); });
+  $('csv').addEventListener('click', () => {
+    const cols = ['created_at', 'name', 'company', 'email', 'phone', 'message', 'email_sent'];
+    const q = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+    const csv = [cols.join(';'), ...data.map((s) => cols.map((c) => q(s[c])).join(';'))].join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' }));
+    a.download = 'setpoynte-kontakter.csv'; a.click();
+  });
+  load();
+</script>
+</body>
+</html>

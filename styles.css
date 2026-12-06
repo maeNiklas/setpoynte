@@ -297,3 +297,33 @@ details p { margin: 12px 0 0; }
   .chart .curve { animation: none; stroke-dashoffset: 0; }
   .chart .target { animation: none; opacity: 1; }
 }
+
+/* Contact modal */
+.modal { border: 1px solid var(--ink); border-radius: 0; padding: 0; width: min(640px, calc(100vw - 32px)); max-height: calc(100vh - 32px); background: var(--surface-raised); color: var(--ink); }
+.modal::backdrop { background: rgba(11, 14, 10, .72); }
+.modal-head, .modal-foot { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; }
+.modal-head { border-bottom: 1px solid var(--border); }
+.modal-head .code { text-transform: uppercase; letter-spacing: .08em; font-size: 11px; display: flex; align-items: center; }
+.modal-foot { border-top: 1px solid var(--border); justify-content: flex-end; gap: 10px; }
+.modal-close { background: none; border: 0; font-size: 24px; line-height: 1; cursor: pointer; color: var(--ink-mute); padding: 0 4px; }
+.modal-close:hover { color: var(--ink); }
+.modal-body { padding: 28px 24px 8px; }
+.modal-body h2 { font-size: 1.7rem; }
+.modal-done .modal-body { padding: 48px 24px; }
+.modal-done .mark { margin: 0 auto 20px; }
+.mute-text { color: var(--ink-mute); }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+.fields label { display: flex; flex-direction: column; gap: 6px; }
+.fields label.full { grid-column: 1 / -1; }
+.fields .code { font-size: 11px; color: var(--ink-mute); text-transform: uppercase; letter-spacing: .06em; }
+.fields input, .fields textarea {
+  font: inherit; font-size: 15px; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 2px; padding: 11px 12px; width: 100%;
+}
+.fields textarea { resize: vertical; }
+.fields input:focus, .fields textarea:focus { outline: none; border-color: var(--ink); }
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-msg { min-height: 1.4em; font-family: var(--mono); font-size: 12px; margin: 14px 0 0; color: var(--ink); }
+button.btn { cursor: pointer; font-family: var(--mono); }
+button.btn:disabled { opacity: .6; cursor: wait; }
+@media (max-width: 560px) { .fields { grid-template-columns: 1fr; } }

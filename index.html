@@ -39,7 +39,7 @@
       <a href="#sa-funkar-det">Så funkar det</a>
       <a href="#floden">Flöden</a>
       <a href="#namnet">Namnet</a>
-      <a href="#kontakt" class="btn btn-small"><i class="dot"></i>Boka workshop</a>
+      <a href="#kontakt" class="btn btn-small" data-contact><i class="dot"></i>Kontakta oss</a>
     </nav>
   </div>
 </header>
@@ -54,7 +54,7 @@
         <h1>Bygg ert GTM-arbete själva – utan att de som driver affärer också måste bygga systemen.</h1>
         <p class="lead">Setpoynte hyr ut erfarna GTM Engineers på deltid. Konsulten går in i ert team och bygger i era verktyg. Ni väljer vad som är viktigast. Konsulten gör byggjobbet.</p>
         <div class="hero-cta">
-          <a href="#kontakt" class="btn"><i class="dot"></i>Boka en kostnadsfri workshop</a>
+          <a href="#kontakt" class="btn" data-contact><i class="dot"></i>Kontakta oss</a>
           <a href="#sa-funkar-det" class="btn btn-ghost">Se hur det fungerar →</a>
         </div>
       </div>
@@ -364,11 +364,45 @@
       <svg class="mark" width="56" height="56"><use href="#mark"/></svg>
       <h2>Börja med 90 minuter.</h2>
       <p>En kostnadsfri workshop där vi går igenom hur ni jobbar idag och hur ni vill jobba. Ni får en skriftlig startplan – oavsett om ni väljer att bygga med oss eller själva.</p>
-      <a href="mailto:KONTAKT@EXEMPEL.SE?subject=Workshop%20med%20Setpoynte" class="btn btn-signal">Boka en kostnadsfri workshop →</a>
+      <a href="#kontakt" class="btn btn-signal" data-contact>Kontakta oss →</a>
     </div>
   </section>
 
 </main>
+
+<dialog class="modal" id="contact" aria-labelledby="contact-title">
+  <form class="modal-form" id="contact-form" novalidate>
+    <div class="modal-head">
+      <span class="code mute"><i class="dot"></i>kontakt</span>
+      <button type="button" class="modal-close" data-close aria-label="Stäng">×</button>
+    </div>
+    <div class="modal-body">
+      <h2 id="contact-title">Kontakta oss</h2>
+      <p class="mute-text">Berätta kort om er och vad ni vill bygga, så hör vi av oss – oftast inom en arbetsdag.</p>
+      <div class="fields">
+        <label><span class="code">namn *</span><input name="name" autocomplete="name" required maxlength="200"></label>
+        <label><span class="code">företag</span><input name="company" autocomplete="organization" maxlength="200"></label>
+        <label><span class="code">e-post *</span><input name="email" type="email" autocomplete="email" required maxlength="320"></label>
+        <label><span class="code">telefon</span><input name="phone" type="tel" autocomplete="tel" maxlength="50"></label>
+        <label class="full"><span class="code">vad vill ni ha hjälp med?</span><textarea name="message" rows="4" maxlength="5000"></textarea></label>
+        <label class="hp" aria-hidden="true">Webbplats<input name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <p class="form-msg" role="status" aria-live="polite"></p>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-ghost" data-close>Avbryt</button>
+      <button type="submit" class="btn"><i class="dot"></i>Skicka</button>
+    </div>
+  </form>
+  <div class="modal-done" hidden>
+    <div class="modal-body center">
+      <svg class="mark" width="56" height="56"><use href="#mark"/></svg>
+      <h2>Tack!</h2>
+      <p>Vi har fått ditt meddelande och hör av oss snart.</p>
+      <button type="button" class="btn" data-close>Stäng</button>
+    </div>
+  </div>
+</dialog>
 
 <footer class="footer">
   <div class="wrap footer-inner">
@@ -390,6 +424,35 @@
     new IntersectionObserver(([e]) => nav.classList.toggle('is-dark', e.isIntersecting),
       { rootMargin: '-68px 0px 0px 0px' }).observe(hero);
   }
+  // Contact modal
+  const dlg = document.getElementById('contact');
+  const form = document.getElementById('contact-form');
+  const done = dlg.querySelector('.modal-done');
+  const msg = form.querySelector('.form-msg');
+  document.querySelectorAll('[data-contact]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    form.hidden = false; done.hidden = true; msg.textContent = '';
+    dlg.showModal();
+    form.querySelector('input[name=name]').focus();
+  }));
+  dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    if (!data.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) {
+      msg.textContent = 'Fyll i namn och en giltig e-postadress.'; return;
+    }
+    const btn = form.querySelector('[type=submit]');
+    btn.disabled = true; msg.textContent = 'Skickar…';
+    try {
+      const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || 'Något gick fel.');
+      form.reset(); form.hidden = true; done.hidden = false;
+    } catch (err) {
+      msg.textContent = err.message || 'Något gick fel. Försök igen.';
+    } finally { btn.disabled = false; }
+  });
 </script>
 </body>
 </html>
