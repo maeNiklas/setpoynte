@@ -1,0 +1,11 @@
+{
+  "name": "Setpoynte",
+  "short_name": "Setpoynte",
+  "icons": [
+    { "src": "/icons/icon-192.png?v=2", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png?v=2", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#0B0E0A",
+  "background_color": "#F7F4EC",
+  "display": "browser"
+}
