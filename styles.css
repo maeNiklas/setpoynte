@@ -423,3 +423,9 @@ button.btn:disabled { opacity: .6; cursor: wait; }
 .hero.hero-light .term .sig li { color: #c9c6b8; }
 .hero.hero-light .term .sig li.on { color: var(--d-ink); }
 .hero.hero-light .term .q { color: var(--d-ink); }
+
+/* Back link (consultant page) */
+.back-link { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; letter-spacing: .02em; color: var(--ink-mute); text-decoration: none; margin-bottom: 28px; padding: 6px 0; }
+.back-link:hover { color: var(--ink); }
+.back-link span { transition: transform .15s; }
+.back-link:hover span { transform: translateX(-3px); }
