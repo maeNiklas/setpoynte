@@ -15,13 +15,18 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <style>
-    .admin { padding-top: 48px; padding-bottom: 96px; }
-    .admin-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+    .admin { padding-top: 40px; padding-bottom: 96px; }
+    .admin-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
     .admin-head h1 { font-size: 2rem; margin: 0; }
     .login { max-width: 380px; margin: 12vh auto 0; border: 1px solid var(--border); background: var(--surface-raised); padding: 28px; }
     .login h1 { font-size: 1.5rem; }
     .login .fields { grid-template-columns: 1fr; margin: 16px 0 20px; }
-    .stats { display: flex; gap: 32px; }
+    .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 32px; overflow-x: auto; }
+    .tab { font-family: var(--mono); font-size: 12px; letter-spacing: .02em; background: none; border: 0; border-bottom: 2px solid transparent; padding: 14px 18px 12px; cursor: pointer; color: var(--ink-mute); white-space: nowrap; }
+    .tab:hover { color: var(--ink); }
+    .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--signal); }
+    .tab .n { margin-left: 6px; color: var(--ink-mute); }
+    .stats { display: flex; gap: 32px; margin: 0; }
     .stats div { font-family: var(--mono); }
     .stats dt { font-size: 22px; font-weight: 500; }
     .stats dd { margin: 0; font-size: 11px; color: var(--ink-mute); text-transform: uppercase; letter-spacing: .06em; }
@@ -31,15 +36,47 @@
     .subs td.when { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
     .subs td.msg { white-space: pre-wrap; max-width: 420px; color: #3d4238; }
     .subs .mail { font-family: var(--mono); font-size: 11px; }
-    .subs .ok { color: var(--signal); }
-    .subs .no { color: var(--ink-mute); }
+    .ok { color: var(--signal); }
+    .no { color: var(--ink-mute); }
     .empty { padding: 48px 0; color: var(--ink-mute); font-family: var(--mono); font-size: 13px; }
     .err { color: #9b2c1f; font-family: var(--mono); font-size: 12px; min-height: 1.4em; }
-    .toolbar { display: flex; gap: 8px; }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .linkbtn { background: none; border: 0; padding: 0; font: inherit; font-family: var(--mono); font-size: 12px; color: var(--ink); text-decoration: underline; cursor: pointer; }
+    .linkbtn.danger { color: #9b2c1f; }
+    /* applications */
+    .apps { border-top: 1px solid var(--ink); }
+    .app { border-bottom: 1px solid var(--border); padding: 22px 0; display: grid; grid-template-columns: 150px 1fr auto; gap: 24px; }
+    .app h3 { margin: 0 0 4px; font-size: 1.08rem; }
+    .app .meta { font-size: 14px; color: var(--ink-mute); margin: 0 0 10px; }
+    .app .meta a { color: var(--ink); }
+    .app dl { display: grid; grid-template-columns: 130px 1fr; gap: 4px 16px; margin: 10px 0 0; font-size: 14px; }
+    .app dl dt { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-mute); padding-top: 2px; }
+    .app dl dd { margin: 0; white-space: pre-wrap; }
+    .app .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .app .actions { display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+    .job-pill { display: inline-block; font-family: var(--mono); font-size: 11px; padding: 2px 8px; border: 1px solid var(--signal); color: var(--ink); margin-bottom: 8px; }
+    /* jobs */
+    .job-form { border: 1px solid var(--border); background: var(--surface-raised); padding: 24px; margin-bottom: 32px; }
+    .job-form h2 { font-size: 1.3rem; margin: 0; }
+    .job-form .fields { margin-top: 18px; }
+    .job-form .row { display: flex; gap: 10px; align-items: center; margin-top: 20px; flex-wrap: wrap; }
+    .pub { display: flex; gap: 8px; align-items: center; font-family: var(--mono); font-size: 12px; margin-right: auto; }
+    .pub input { accent-color: var(--signal); width: 16px; height: 16px; }
+    .joblist { border-top: 1px solid var(--ink); }
+    .jobrow { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--border); align-items: start; }
+    .jobrow h3 { margin: 0 0 4px; font-size: 1.02rem; }
+    .jobrow p { margin: 0; font-size: 14px; color: var(--ink-mute); }
+    .status { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; margin-right: 10px; }
+    .jobrow .actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
     @media (max-width: 860px) {
       .subs thead { display: none; }
       .subs tr { display: block; border-bottom: 1px solid var(--border); padding: 12px 0; }
       .subs td { display: block; border: 0; padding: 3px 0; }
+      .app { grid-template-columns: 1fr; gap: 8px; }
+      .app .actions { flex-direction: row; align-items: center; }
+      .app dl { grid-template-columns: 1fr; }
+      .jobrow { grid-template-columns: 1fr; }
+      .jobrow .actions { justify-content: flex-start; }
     }
   </style>
 </head>
@@ -76,84 +113,263 @@
     <button class="btn" type="submit"><i class="dot"></i>Logga in</button>
   </form>
 
-  <section id="list" hidden>
-    <div class="admin-head">
-      <div>
-        <p class="label">Kontaktformulär</p>
-        <h1>Inkomna förfrågningar</h1>
+  <div id="app" hidden>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="contacts" aria-selected="true">Kontaktförfrågningar<span class="n" id="n-contacts"></span></button>
+      <button class="tab" role="tab" data-tab="applications" aria-selected="false">Konsultansökningar<span class="n" id="n-applications"></span></button>
+      <button class="tab" role="tab" data-tab="jobs" aria-selected="false">Uppdrag<span class="n" id="n-jobs"></span></button>
+      <button class="tab" type="button" id="logout" style="margin-left:auto">Logga ut</button>
+    </div>
+    <p class="err" id="err"></p>
+
+    <!-- Contacts -->
+    <section data-panel="contacts">
+      <div class="admin-head">
+        <div><p class="label">Kontaktformulär · företag</p><h1>Inkomna förfrågningar</h1></div>
+        <dl class="stats"><div><dt id="c-total">–</dt><dd>totalt</dd></div><div><dt id="c-week">–</dt><dd>senaste 7 dagarna</dd></div></dl>
       </div>
-      <dl class="stats">
-        <div><dt id="s-total">–</dt><dd>totalt</dd></div>
-        <div><dt id="s-week">–</dt><dd>senaste 7 dagarna</dd></div>
-      </dl>
-    </div>
-    <div class="toolbar" style="margin-bottom:20px">
-      <button class="btn btn-ghost btn-small" id="refresh" type="button">Uppdatera</button>
-      <button class="btn btn-ghost btn-small" id="csv" type="button">Exportera CSV</button>
-      <button class="btn btn-ghost btn-small" id="logout" type="button">Logga ut</button>
-    </div>
-    <p class="err" id="list-err"></p>
-    <table class="subs">
-      <thead><tr><th>Inskickat</th><th>Namn</th><th>Företag</th><th>E-post</th><th>Telefon</th><th>Meddelande</th><th>Mejl</th></tr></thead>
-      <tbody id="rows"></tbody>
-    </table>
-    <p class="empty" id="empty" hidden>Inga förfrågningar ännu.</p>
-  </section>
+      <div class="toolbar">
+        <button class="btn btn-ghost btn-small" data-refresh type="button">Uppdatera</button>
+        <button class="btn btn-ghost btn-small" id="csv-contacts" type="button">Exportera CSV</button>
+      </div>
+      <table class="subs">
+        <thead><tr><th>Inskickat</th><th>Namn</th><th>Företag</th><th>E-post</th><th>Telefon</th><th>Meddelande</th><th>Mejl</th></tr></thead>
+        <tbody id="contact-rows"></tbody>
+      </table>
+      <p class="empty" id="contact-empty" hidden>Inga förfrågningar ännu.</p>
+    </section>
+
+    <!-- Applications -->
+    <section data-panel="applications" hidden>
+      <div class="admin-head">
+        <div><p class="label">Konsultsidan · /konsulter</p><h1>Konsultansökningar</h1></div>
+        <dl class="stats"><div><dt id="a-total">–</dt><dd>totalt</dd></div><div><dt id="a-week">–</dt><dd>senaste 7 dagarna</dd></div></dl>
+      </div>
+      <div class="toolbar">
+        <button class="btn btn-ghost btn-small" data-refresh type="button">Uppdatera</button>
+        <button class="btn btn-ghost btn-small" id="csv-apps" type="button">Exportera CSV</button>
+      </div>
+      <div class="apps" id="apps"></div>
+      <p class="empty" id="apps-empty" hidden>Inga ansökningar ännu.</p>
+    </section>
+
+    <!-- Jobs -->
+    <section data-panel="jobs" hidden>
+      <div class="admin-head">
+        <div><p class="label">Visas på /konsulter när de är publicerade</p><h1>Uppdrag</h1></div>
+      </div>
+
+      <form class="job-form" id="job-form">
+        <h2 id="job-form-title">Nytt uppdrag</h2>
+        <div class="fields">
+          <label class="full"><span class="code">rubrik *</span><input name="title" required maxlength="200" placeholder="t.ex. GTM Engineer till SaaS-bolag"></label>
+          <label class="full"><span class="code">vem söker (anonymt)</span><input name="client" maxlength="300" placeholder="t.ex. B2B SaaS-bolag, ca 80 anställda, Stockholm"></label>
+          <label><span class="code">omfattning</span><input name="scope" maxlength="100" placeholder="t.ex. Heltid, 2 dagar/vecka"></label>
+          <label><span class="code">plats</span><input name="location" maxlength="100" placeholder="t.ex. Hybrid Stockholm, Remote"></label>
+          <label><span class="code">start</span><input name="start_date" maxlength="100" placeholder="t.ex. Januari 2027, Snarast"></label>
+          <label><span class="code">längd</span><input name="duration" maxlength="100" placeholder="t.ex. 3 månader, Löpande"></label>
+          <label class="full"><span class="code">kompetenser (kommaseparerade)</span><input name="skills" maxlength="1000" placeholder="HubSpot, Clay, n8n, AI / LLM"></label>
+          <label class="full"><span class="code">beskrivning</span><textarea name="description" rows="6" maxlength="8000" placeholder="Vad ska byggas, hur ser teamet ut, vad är viktigast?"></textarea></label>
+        </div>
+        <div class="row">
+          <label class="pub"><input type="checkbox" name="published"> Publicera på /konsulter</label>
+          <button type="button" class="btn btn-ghost btn-small" id="job-cancel" hidden>Avbryt</button>
+          <button type="submit" class="btn btn-small"><i class="dot"></i><span id="job-submit">Spara uppdrag</span></button>
+        </div>
+        <p class="err" id="job-err"></p>
+      </form>
+
+      <div class="joblist" id="joblist"></div>
+      <p class="empty" id="jobs-empty" hidden>Inga uppdrag ännu. Skapa det första ovan.</p>
+    </section>
+  </div>
 </main>
 
 <script>
   const KEY = 'setpoynte-admin';
   const $ = (id) => document.getElementById(id);
-  let data = [];
-
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   const fmt = new Intl.DateTimeFormat('sv-SE', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Stockholm' });
-  const td = (text, cls) => { const el = document.createElement('td'); if (cls) el.className = cls; el.textContent = text ?? ''; return el; };
+  const week = () => Date.now() - 7 * 864e5;
+  const state = { contacts: [], applications: [], jobs: [], editing: null };
 
-  function render() {
-    const tbody = $('rows'); tbody.replaceChildren();
-    data.forEach((s) => {
-      const tr = document.createElement('tr');
-      tr.append(td(fmt.format(new Date(s.created_at)), 'when'), td(s.name), td(s.company));
-      const em = document.createElement('td'); const a = document.createElement('a');
-      a.href = 'mailto:' + s.email; a.textContent = s.email; em.append(a);
-      tr.append(em, td(s.phone), td(s.message, 'msg'));
-      const m = td(s.email_sent ? 'skickat' : 'ej skickat', 'mail ' + (s.email_sent ? 'ok' : 'no'));
-      tr.append(m); tbody.append(tr);
-    });
-    $('empty').hidden = data.length > 0;
-    $('s-total').textContent = data.length;
-    const week = Date.now() - 7 * 864e5;
-    $('s-week').textContent = data.filter((s) => new Date(s.created_at) > week).length;
-  }
-
-  async function load() {
+  async function api(path, opts = {}) {
     const pw = sessionStorage.getItem(KEY);
-    if (!pw) return showLogin();
-    $('list-err').textContent = '';
-    const r = await fetch('/api/submissions', { headers: { Authorization: 'Bearer ' + pw } });
-    const j = await r.json().catch(() => ({}));
-    if (r.status === 401) { sessionStorage.removeItem(KEY); return showLogin('Fel lösenord.'); }
-    if (!r.ok) { showList(); $('list-err').textContent = j.error || 'Något gick fel.'; return; }
-    data = j.submissions || []; showList(); render();
+    const r = await fetch(path, { ...opts, headers: { ...(opts.headers || {}), Authorization: 'Bearer ' + pw } });
+    if (r.status === 401) { sessionStorage.removeItem(KEY); showLogin('Fel lösenord.'); throw new Error('401'); }
+    if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.error || 'Något gick fel.'); }
+    return r;
   }
 
-  function showLogin(err = '') { $('list').hidden = true; $('login').hidden = false; $('login-err').textContent = err; $('login').pw.focus(); }
-  function showList() { $('login').hidden = true; $('list').hidden = false; }
+  // ---------- Contacts ----------
+  function renderContacts() {
+    const data = state.contacts, tbody = $('contact-rows'); tbody.replaceChildren();
+    const td = (text, cls) => el('td', cls, text ?? '');
+    data.forEach((s) => {
+      const tr = el('tr');
+      tr.append(td(fmt.format(new Date(s.created_at)), 'when'), td(s.name), td(s.company));
+      const em = el('td'); const a = el('a', null, s.email); a.href = 'mailto:' + s.email; em.append(a);
+      tr.append(em, td(s.phone), td(s.message, 'msg'), td(s.email_sent ? 'skickat' : 'ej skickat', 'mail ' + (s.email_sent ? 'ok' : 'no')));
+      tbody.append(tr);
+    });
+    $('contact-empty').hidden = data.length > 0;
+    $('c-total').textContent = data.length;
+    $('c-week').textContent = data.filter((s) => new Date(s.created_at) > week()).length;
+    $('n-contacts').textContent = data.length;
+  }
 
-  $('login').addEventListener('submit', (e) => {
-    e.preventDefault(); sessionStorage.setItem(KEY, e.target.pw.value); e.target.reset(); load();
+  // ---------- Applications ----------
+  function renderApps() {
+    const data = state.applications, wrap = $('apps'); wrap.replaceChildren();
+    data.forEach((a) => {
+      const row = el('article', 'app');
+      row.append(el('div', 'code mute', fmt.format(new Date(a.created_at))));
+      const main = el('div');
+      main.append(el('span', 'job-pill', a.job_title ? 'Uppdrag: ' + a.job_title : 'Allmän intresseanmälan'));
+      main.append(el('h3', null, a.name));
+      const meta = el('p', 'meta');
+      const mail = el('a', null, a.email); mail.href = 'mailto:' + a.email; meta.append(mail);
+      if (a.phone) meta.append(' · ' + a.phone);
+      if (a.linkedin) { meta.append(' · '); const l = el('a', null, 'LinkedIn'); l.href = /^https?:\/\//.test(a.linkedin) ? a.linkedin : 'https://' + a.linkedin; l.target = '_blank'; l.rel = 'noopener'; meta.append(l); }
+      main.append(meta);
+      const dl = el('dl');
+      [['Roll', a.role], ['Erfarenhet', a.experience], ['Omfattning', a.availability], ['Tillgänglig', a.available_from], ['Ort', a.location], ['Verktyg', a.tools], ['Berättar', a.message]]
+        .forEach(([k, v]) => { if (v) dl.append(el('dt', null, k), el('dd', null, v)); });
+      main.append(dl);
+      if (a.skills && a.skills.length) { const t = el('div', 'tags'); a.skills.forEach((s) => t.append(el('span', 'tag', s))); main.append(t); }
+      row.append(main);
+      const actions = el('div', 'actions');
+      if (a.cv_name) {
+        const b = el('button', 'btn btn-small', 'Ladda ner CV'); b.type = 'button';
+        b.title = `${a.cv_name} · ${(a.cv_size / 1024).toFixed(0)} kB`;
+        b.addEventListener('click', () => downloadCv(a)); actions.append(b);
+      } else actions.append(el('span', 'code mute', 'inget cv'));
+      actions.append(el('span', 'mail code ' + (a.email_sent ? 'ok' : 'no'), a.email_sent ? 'mejl skickat' : 'mejl ej skickat'));
+      const del = el('button', 'linkbtn danger', 'Radera'); del.type = 'button';
+      del.addEventListener('click', async () => {
+        if (!confirm(`Radera ansökan från ${a.name}, inklusive CV?`)) return;
+        try { await api('/api/applications?id=' + a.id, { method: 'DELETE' }); await loadApps(); } catch (e) { $('err').textContent = e.message; }
+      });
+      actions.append(del);
+      row.append(actions);
+      wrap.append(row);
+    });
+    $('apps-empty').hidden = data.length > 0;
+    $('a-total').textContent = data.length;
+    $('a-week').textContent = data.filter((s) => new Date(s.created_at) > week()).length;
+    $('n-applications').textContent = data.length;
+  }
+
+  async function downloadCv(a) {
+    try {
+      const r = await api('/api/applications?cv=' + a.id);
+      const url = URL.createObjectURL(await r.blob());
+      const link = el('a'); link.href = url; link.download = a.cv_name || 'cv'; link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    } catch (e) { if (e.message !== '401') $('err').textContent = e.message; }
+  }
+
+  // ---------- Jobs ----------
+  const jf = $('job-form');
+  function renderJobs() {
+    const data = state.jobs, list = $('joblist'); list.replaceChildren();
+    data.forEach((j) => {
+      const row = el('div', 'jobrow');
+      const info = el('div');
+      info.append(el('h3', null, j.title));
+      info.append(el('p', null, [j.client, j.scope, j.location, j.start_date].filter(Boolean).join(' · ') || '—'));
+      const actions = el('div', 'actions');
+      actions.append(el('span', 'status ' + (j.published ? 'ok' : 'no'), j.published ? '● publicerad' : '○ utkast'));
+      actions.append(el('span', 'code mute', `${j.applications} ansökningar`));
+      const toggle = el('button', 'linkbtn', j.published ? 'Avpublicera' : 'Publicera'); toggle.type = 'button';
+      toggle.addEventListener('click', () => saveJob({ ...j, published: !j.published }, j.id));
+      const edit = el('button', 'linkbtn', 'Redigera'); edit.type = 'button';
+      edit.addEventListener('click', () => startEdit(j));
+      const del = el('button', 'linkbtn danger', 'Radera'); del.type = 'button';
+      del.addEventListener('click', async () => {
+        if (!confirm(`Radera uppdraget "${j.title}"? Ansökningar som gällde det blir allmänna.`)) return;
+        try { await api('/api/jobs?id=' + j.id, { method: 'DELETE' }); await loadJobs(); } catch (e) { $('err').textContent = e.message; }
+      });
+      actions.append(toggle, edit, del);
+      row.append(info, actions); list.append(row);
+    });
+    $('jobs-empty').hidden = data.length > 0;
+    $('n-jobs').textContent = data.length;
+  }
+
+  function startEdit(j) {
+    state.editing = j.id;
+    ['title', 'client', 'scope', 'location', 'start_date', 'duration', 'description'].forEach((k) => { jf[k].value = j[k] || ''; });
+    jf.skills.value = (j.skills || []).join(', ');
+    jf.published.checked = j.published;
+    $('job-form-title').textContent = 'Redigera uppdrag';
+    $('job-submit').textContent = 'Spara ändringar';
+    $('job-cancel').hidden = false;
+    jf.scrollIntoView({ behavior: 'smooth' });
+  }
+  function resetForm() {
+    state.editing = null; jf.reset();
+    $('job-form-title').textContent = 'Nytt uppdrag';
+    $('job-submit').textContent = 'Spara uppdrag';
+    $('job-cancel').hidden = true; $('job-err').textContent = '';
+  }
+  $('job-cancel').addEventListener('click', resetForm);
+
+  async function saveJob(job, id) {
+    try {
+      await api(id ? '/api/jobs?id=' + id : '/api/jobs', {
+        method: id ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(job),
+      });
+      await loadJobs(); return true;
+    } catch (e) { if (e.message !== '401') $('job-err').textContent = e.message; return false; }
+  }
+  jf.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const job = Object.fromEntries(new FormData(jf));
+    job.published = jf.published.checked;
+    if (!job.title.trim()) { $('job-err').textContent = 'Uppdraget behöver en rubrik.'; return; }
+    if (await saveJob(job, state.editing)) resetForm();
   });
-  $('refresh').addEventListener('click', load);
-  $('logout').addEventListener('click', () => { sessionStorage.removeItem(KEY); data = []; showLogin(); });
-  $('csv').addEventListener('click', () => {
-    const cols = ['created_at', 'name', 'company', 'email', 'phone', 'message', 'email_sent'];
-    const q = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-    const csv = [cols.join(';'), ...data.map((s) => cols.map((c) => q(s[c])).join(';'))].join('\n');
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' }));
-    a.download = 'setpoynte-kontakter.csv'; a.click();
-  });
-  load();
+
+  // ---------- Loading ----------
+  const loadContacts = async () => { state.contacts = (await (await api('/api/submissions')).json()).submissions || []; renderContacts(); };
+  const loadApps = async () => { state.applications = (await (await api('/api/applications')).json()).applications || []; renderApps(); };
+  const loadJobs = async () => { state.jobs = (await (await api('/api/jobs?all=1')).json()).jobs || []; renderJobs(); };
+
+  async function loadAll() {
+    if (!sessionStorage.getItem(KEY)) return showLogin();
+    $('err').textContent = '';
+    const results = await Promise.allSettled([loadContacts(), loadApps(), loadJobs()]);
+    if (results.some((r) => r.status === 'rejected' && r.reason.message === '401')) return;
+    showApp();
+    const failed = results.find((r) => r.status === 'rejected');
+    if (failed) $('err').textContent = failed.reason.message;
+  }
+
+  function showLogin(err = '') { $('app').hidden = true; $('login').hidden = false; $('login-err').textContent = err; $('login').pw.focus(); }
+  function showApp() { $('login').hidden = true; $('app').hidden = false; }
+
+  document.querySelectorAll('.tab[data-tab]').forEach((t) => t.addEventListener('click', () => {
+    document.querySelectorAll('.tab[data-tab]').forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+    document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== t.dataset.tab; });
+    history.replaceState(null, '', '#' + t.dataset.tab);
+  }));
+  const initial = document.querySelector(`.tab[data-tab="${location.hash.slice(1)}"]`);
+  if (initial) initial.click();
+
+  $('login').addEventListener('submit', (e) => { e.preventDefault(); sessionStorage.setItem(KEY, e.target.pw.value); e.target.reset(); loadAll(); });
+  document.querySelectorAll('[data-refresh]').forEach((b) => b.addEventListener('click', loadAll));
+  $('logout').addEventListener('click', () => { sessionStorage.removeItem(KEY); showLogin(); });
+
+  function csv(rows, cols, filename) {
+    const q = (v) => '"' + String(Array.isArray(v) ? v.join(', ') : v ?? '').replace(/"/g, '""') + '"';
+    const text = [cols.join(';'), ...rows.map((s) => cols.map((c) => q(s[c])).join(';'))].join('\n');
+    const a = el('a'); a.href = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv' })); a.download = filename; a.click();
+  }
+  $('csv-contacts').addEventListener('click', () => csv(state.contacts, ['created_at', 'name', 'company', 'email', 'phone', 'message', 'email_sent'], 'setpoynte-kontakter.csv'));
+  $('csv-apps').addEventListener('click', () => csv(state.applications, ['created_at', 'job_title', 'name', 'email', 'phone', 'linkedin', 'location', 'role', 'experience', 'availability', 'available_from', 'skills', 'tools', 'message', 'cv_name'], 'setpoynte-konsultansokningar.csv'));
+
+  loadAll();
 </script>
 </body>
 </html>
