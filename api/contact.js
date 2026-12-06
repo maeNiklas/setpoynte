@@ -7,7 +7,8 @@ const clean = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 async function sendMail(entry) {
-  const key = process.env.RESEND_API_KEY;
+  // Nyckeln ligger i Vercel som RESEND_API_KEY (eller 'sending', namnet den fick i dashboarden).
+  const key = process.env.RESEND_API_KEY || process.env.sending;
   if (!key) return false;
   const rows = [
     ['Namn', entry.name], ['Företag', entry.company], ['E-post', entry.email],
